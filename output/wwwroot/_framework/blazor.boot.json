@@ -1,0 +1,62 @@
+{
+  "mainAssemblyName": "Infokom.Tool.Apps.Web.WasmApp",
+  "resources": {
+    "hash": "sha256-oBDCKkNERGPe/0YwlZiQ5Z/IELLULAMzzDnVJA8Km8E=",
+    "jsModuleNative": {
+      "dotnet.native.js": "sha256-Uc+HxggmSGuU1CkPjbVFhBiqRQ6cUsH1lnQ1keONjkE="
+    },
+    "jsModuleRuntime": {
+      "dotnet.runtime.js": "sha256-yfeZF+44sm5Vmntzx5cJUWTQnreqOew1wNJPII7IWP4="
+    },
+    "wasmNative": {
+      "dotnet.native.wasm": "sha256-Eofly44dOWyqm38tXM2+LqiuBkNn/1PBVC2DqWqZYkI="
+    },
+    "icu": {
+      "icudt_CJK.dat": "sha256-SZLtQnRc0JkwqHab0VUVP7T3uBPSeYzxzDnpxPpUnHk=",
+      "icudt_EFIGS.dat": "sha256-8fItetYY8kQ0ww6oxwTLiT3oXlBwHKumbeP2pRF4yTc=",
+      "icudt_no_CJK.dat": "sha256-L7sV7NEYP37/Qr2FPCePo5cJqRgTXRwGHuwF5Q+0Nfs="
+    },
+    "coreAssembly": {},
+    "assembly": {
+      "Microsoft.AspNetCore.Components.wasm": "sha256-d5WJSgzDAmA+EQ422jJ9KzjM/ykCqdCIv6tu0Zi5oQs=",
+      "Microsoft.AspNetCore.Components.Web.wasm": "sha256-sxLgKKDbnbKLHz+R5c6n81FmIymCg5vuB/+oWWBKXJ4=",
+      "Microsoft.AspNetCore.Components.WebAssembly.wasm": "sha256-seVtoNDfzQciXue3LvPvIMA9hgox3tYbXZ3mK/GMOpI=",
+      "Microsoft.Extensions.Configuration.wasm": "sha256-od574rRtVVRJj+24jbl8j3GdQFpxlJOpSx+pEMw1Q18=",
+      "Microsoft.Extensions.Configuration.Abstractions.wasm": "sha256-XR+WUfg8LtnrwdXFBnV+qO3ROyp6cYCfl1AZajIAheM=",
+      "Microsoft.Extensions.Configuration.Json.wasm": "sha256-3UBRwvCkKtraRUarsIBDS05tA2rRm1leCB6EDfyVjeA=",
+      "Microsoft.Extensions.DependencyInjection.wasm": "sha256-mw/Sy1n9J6R0bUD0GI5MtB/zP+wyzOPiVsOTA/1C4NA=",
+      "Microsoft.Extensions.DependencyInjection.Abstractions.wasm": "sha256-3uh27liDMq7A3YpTWBl95uimJWq7ESRuyOOOFlc21Ck=",
+      "Microsoft.Extensions.Logging.wasm": "sha256-lronxO5RVywLbFhme/ExIuzFePlP8EosZyZteUaMAwE=",
+      "Microsoft.Extensions.Logging.Abstractions.wasm": "sha256-7Zu9mf5A66dSbrtfWeqyG3c+7z4wLPxz6mRfvZWMXy8=",
+      "Microsoft.Extensions.Options.wasm": "sha256-jU67Fez8pypOqHShO/C6RHAZmEFgoq4RZGZtcWXOF08=",
+      "Microsoft.Extensions.Primitives.wasm": "sha256-Bi1hyBMWneH/ByWbqT/pNe0B7I/NQFklzD2g3Whdqlk=",
+      "Microsoft.JSInterop.wasm": "sha256-5YCTBeqPLBCgnNIAwn6sgKyBKS13Ooms1CiP1kN6el8=",
+      "Microsoft.JSInterop.WebAssembly.wasm": "sha256-Px6z5DU/gBGylV4ob9sdcAVH4KKxpByP7WNTn+lZUro=",
+      "System.Collections.Concurrent.wasm": "sha256-h09dTTGz+A7My/D1WjrZdYFxp6SBmT0qr7stUeQbo14=",
+      "System.Collections.wasm": "sha256-OwAlwfUOi+7VZjxfjjUqJK6JsAB5P5ZN7Z+Mt1VTwtM=",
+      "System.ComponentModel.wasm": "sha256-mK71vJ/MnRI3Czorp6QI1G6BTrYk+Xtf4hsyjbBl5o8=",
+      "System.Console.wasm": "sha256-ilS6BXSuzGek+uwv9pXQbzjxds0pN3rQ0LS7sS9AHik=",
+      "System.Diagnostics.DiagnosticSource.wasm": "sha256-gUmHcSXAypO8U3XjNTNfLoMxGg/9RqdJw5ub/pCy7IQ=",
+      "System.Linq.wasm": "sha256-vbwZSeKCS9wKu+FnUU3aUGX8lE+4o48wUez0/8oviRw=",
+      "System.Memory.wasm": "sha256-tOm9GKiASnv3oVDv56cCxWq1yOVjL5QuBCQNtgp7a/A=",
+      "System.Net.Http.Json.wasm": "sha256-OyxziahnRexNzxVQpu0GxOyecOUL0A/CYUW3VG2ckDw=",
+      "System.Net.Http.wasm": "sha256-bQo7tVbzX9ydELbmSMi/eoMLjWj0aOKR2p08n3UA3bQ=",
+      "System.Net.Primitives.wasm": "sha256-CEYdnDnhiZzS0Vrae3yr84MImoHszPEskGpEBLQ0UmI=",
+      "System.Private.Uri.wasm": "sha256-03d0tvQIsQuYB8blHjGPil3WEwIymRYAecQLkKsIUIA=",
+      "System.Runtime.InteropServices.JavaScript.wasm": "sha256-a9WXk4a6iX296sgM0JEMZvQuLZy1p62tCyN8YWgS3qk=",
+      "System.Runtime.wasm": "sha256-ph+C0goBiRPjH9r+abOdgiwWNgnnrlqljDke+fLi1Z8=",
+      "System.Text.Encodings.Web.wasm": "sha256-s/4b5evR10Y4zDTeOLuiIzVvFa5BVJpzwQ1QfKoxHOg=",
+      "System.Text.Json.wasm": "sha256-gU8GfuaIE0jw3pE/BNKtaEKy32r71yDKVE+y7R4hlVg=",
+      "System.Text.RegularExpressions.wasm": "sha256-29aPKZFi+iryGxLEnLqjox617yAGa8i/xf5C7q0T90s=",
+      "System.Private.CoreLib.wasm": "sha256-ti/pUQeuWJGEOe6lIlUfxl13n8UcUk1DHmHPjx4HIZo=",
+      "Infokom.Tool.Apps.Web.WasmApp.wasm": "sha256-kgVekLgisTs+y76x9GWEDEzZrxt61Nt20J/5DZBpGBM="
+    }
+  },
+  "cacheBootResources": true,
+  "debugLevel": 0,
+  "linkerEnabled": true,
+  "globalizationMode": "sharded",
+  "extensions": {
+    "blazor": {}
+  }
+}

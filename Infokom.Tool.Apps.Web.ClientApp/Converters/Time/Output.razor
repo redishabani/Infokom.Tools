@@ -1,0 +1,10 @@
+<dl class="result-list">
+    <dt>UTC</dt><dd><code>@Result.Utc.ToString("O", System.Globalization.CultureInfo.InvariantCulture)</code></dd>
+    <dt>Local time</dt><dd><code>@Result.Local.ToString("O", System.Globalization.CultureInfo.InvariantCulture)</code></dd>
+    <dt>Unix seconds</dt><dd><code>@Result.UnixSeconds</code></dd>
+    <dt>Unix milliseconds</dt><dd><code>@Result.UnixMilliseconds</code></dd>
+</dl>
+
+@code {
+    [Parameter, EditorRequired] public DateTimeConversionResult Result { get; set; } = default!;
+}

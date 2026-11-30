@@ -1,0 +1,12 @@
+<div class="color-output">
+    <span class="color-swatch color-swatch-large" style="background-color: @Result.Hex" aria-label="Converted color preview"></span>
+    <dl class="result-list">
+        <dt>HEX</dt><dd><code>@Result.Hex</code></dd>
+        <dt>RGB</dt><dd><code>rgb(@Result.Hex.Red, @Result.Hex.Green, @Result.Hex.Blue)</code></dd>
+        <dt>HSL</dt><dd><code>hsl(@Result.Hsl.Hue, @Result.Hsl.Saturation%, @Result.Hsl.Lightness%)</code></dd>
+    </dl>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Infokom.Tools.Domain.Records.ColorConversionResult Result { get; set; } = default!;
+}

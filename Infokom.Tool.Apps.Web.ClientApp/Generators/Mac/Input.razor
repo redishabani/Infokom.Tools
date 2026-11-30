@@ -1,0 +1,37 @@
+<div class="tool-form">
+    <div class="form-grid form-grid-two">
+        <div class="form-field">
+            <label for="mac-format">Display format</label>
+            <FluentSelect TOption="MacAddressFormat" TValue="MacAddressFormat" Id="mac-format" @bind-Value="_format">
+                <FluentOption TValue="MacAddressFormat" Value="MacAddressFormat.ColonSeparated">Colon separated · 00:1A:2B…</FluentOption>
+                <FluentOption TValue="MacAddressFormat" Value="MacAddressFormat.HyphenSeparated">Hyphen separated · 00-1A-2B…</FluentOption>
+                <FluentOption TValue="MacAddressFormat" Value="MacAddressFormat.CiscoDot">Cisco dot · 001A.2B3C.4D5E</FluentOption>
+            </FluentSelect>
+        </div>
+        <div class="form-field">
+            <label for="mac-type">Address type</label>
+            <FluentSelect TOption="MacAddressType" TValue="MacAddressType" Id="mac-type" @bind-Value="_type">
+                <FluentOption TValue="MacAddressType" Value="MacAddressType.Unicast">Unicast</FluentOption>
+                <FluentOption TValue="MacAddressType" Value="MacAddressType.Multicast">Multicast</FluentOption>
+            </FluentSelect>
+        </div>
+    </div>
+    <FluentCheckbox @bind-Value="_locallyAdministered">Locally administered address</FluentCheckbox>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="GenerateAsync">Generate MAC address</FluentButton>
+    <ToolError Message="@_error" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public EventCallback<MacAddressOptions> OnGenerate { get; set; }
+
+    private MacAddressFormat _format = MacAddressFormat.ColonSeparated;
+    private MacAddressType _type = MacAddressType.Unicast;
+    private bool _locallyAdministered = true;
+    private string _error = string.Empty;
+
+    private async Task GenerateAsync()
+    {
+        _error = string.Empty;
+        await OnGenerate.InvokeAsync(new MacAddressOptions(_format, _type, _locallyAdministered));
+    }
+}

@@ -1,0 +1,18 @@
+<FluentCard Class="result-panel" Appearance="CardAppearance.Outline">
+    <div class="result-heading">
+        <h2>@Title</h2>
+        @if (!string.IsNullOrWhiteSpace(SupportingText))
+        {
+            <p>@SupportingText</p>
+        }
+    </div>
+    <div class="result-content">
+        @ChildContent
+    </div>
+</FluentCard>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public string SupportingText { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+}

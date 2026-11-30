@@ -1,0 +1,28 @@
+@page "/converters/intbase"
+@using Infokom.Tools.Application.Converters
+@using Infokom.Tools.Domain.Records
+@inject INumberBaseConverter Converter
+
+<PageTitle>Number base converter</PageTitle>
+<ToolPage Category="Converter" Title="Number base converter" Description="Convert large integers between binary, octal, decimal, and hexadecimal without losing precision.">
+    <Input OnConvert="ConvertAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Converted value" SupportingText="The output is represented in the selected radix.">
+            <Output Value="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private NumberBaseValue _result = default!;
+
+    private Task ConvertAsync(NumberBaseConversionRequest request)
+    {
+        _hasResult = false;
+        _result = Converter.Convert(request.Source, request.TargetBase);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

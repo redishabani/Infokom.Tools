@@ -1,0 +1,29 @@
+@page "/converters/length"
+@using Infokom.Tools.Application.Converters
+@using Infokom.Tools.Domain.Atomics
+@using Infokom.Tools.Domain.Records
+@inject IUnitConverter<LengthUnit> Converter
+
+<PageTitle>Length converter</PageTitle>
+<ToolPage Category="Unit converter" Title="Length converter" Description="Convert metric and imperial lengths using explicit unit definitions and standard conversion factors.">
+    <Input OnConvert="ConvertAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Length conversion" SupportingText="Unit names, symbols, and definitions are provided by the domain catalog.">
+            <MeasurementOutput TUnit="LengthUnit" Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private UnitConversionResult<LengthUnit> _result = default!;
+
+    private Task ConvertAsync(UnitConversionRequest<LengthUnit> request)
+    {
+        _hasResult = false;
+        _result = Converter.Convert(request);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

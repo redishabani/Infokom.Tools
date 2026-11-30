@@ -1,0 +1,28 @@
+@page "/generators/mac"
+@using Infokom.Tools.Application.Generators
+@using Infokom.Tools.Domain.Records
+@inject IMacAddressGenerator Generator
+
+<PageTitle>MAC address generator</PageTitle>
+<ToolPage Category="Generator" Title="MAC address generator" Description="Generate a random unicast or multicast address in a selected format and administration mode.">
+    <Input OnGenerate="GenerateAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Generated MAC address">
+            <Output Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private MacAddress _result;
+
+    private Task GenerateAsync(MacAddressOptions options)
+    {
+        _hasResult = false;
+        _result = Generator.Generate(options);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

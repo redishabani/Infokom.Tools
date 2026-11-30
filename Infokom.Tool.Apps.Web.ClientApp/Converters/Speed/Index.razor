@@ -1,0 +1,29 @@
+@page "/converters/speed"
+@using Infokom.Tools.Application.Converters
+@using Infokom.Tools.Domain.Atomics
+@using Infokom.Tools.Domain.Records
+@inject IUnitConverter<SpeedUnit> Converter
+
+<PageTitle>Speed converter</PageTitle>
+<ToolPage Category="Unit converter" Title="Speed converter" Description="Compare common road, aviation, and scientific speed units.">
+    <Input OnConvert="ConvertAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Speed conversion">
+            <MeasurementOutput TUnit="SpeedUnit" Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private UnitConversionResult<SpeedUnit> _result = default!;
+
+    private Task ConvertAsync(UnitConversionRequest<SpeedUnit> request)
+    {
+        _hasResult = false;
+        _result = Converter.Convert(request);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

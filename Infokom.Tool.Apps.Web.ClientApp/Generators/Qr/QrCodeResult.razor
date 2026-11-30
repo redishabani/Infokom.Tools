@@ -1,0 +1,13 @@
+<div class="qr-result">
+    <img src="@ImageSource" alt="Generated QR code" />
+    <div class="qr-result-details">
+        <span class="field-hint">@Asset.ContentType · @Asset.Content.Length.ToString("N0") bytes</span>
+        <a class="download-link" href="@ImageSource" download="@Asset.FileName">Download @Asset.FileName</a>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Infokom.Tools.Domain.Records.GeneratedAsset Asset { get; set; } = default!;
+
+    private string ImageSource => $"data:{Asset.ContentType};base64,{Convert.ToBase64String(Asset.Content)}";
+}

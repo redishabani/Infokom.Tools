@@ -1,0 +1,79 @@
+<div class="tool-form">
+    <div class="form-grid form-grid-two">
+        <div class="form-field">
+            <label for="guid-version">UUID version</label>
+            <FluentSelect TOption="GuidVersion" TValue="GuidVersion" Id="guid-version" @bind-Value="_version">
+                <FluentOption TValue="GuidVersion" Value="GuidVersion.Version1">Version 1 · timestamp</FluentOption>
+                <FluentOption TValue="GuidVersion" Value="GuidVersion.Version3">Version 3 · MD5 name-based</FluentOption>
+                <FluentOption TValue="GuidVersion" Value="GuidVersion.Version4">Version 4 · random</FluentOption>
+                <FluentOption TValue="GuidVersion" Value="GuidVersion.Version5">Version 5 · SHA-1 name-based</FluentOption>
+                <FluentOption TValue="GuidVersion" Value="GuidVersion.Version7">Version 7 · time-ordered</FluentOption>
+            </FluentSelect>
+        </div>
+        @if (_version is GuidVersion.Version3 or GuidVersion.Version5)
+        {
+            <div class="form-field">
+                <label for="guid-name">Name</label>
+                <FluentTextInput Id="guid-name" Placeholder="user@example.com" @bind-Value="_name" />
+            </div>
+            <div class="form-field">
+                <label for="guid-namespace">Namespace</label>
+                <FluentSelect TOption="GuidNamespacePreset" TValue="GuidNamespacePreset" Id="guid-namespace" @bind-Value="_namespacePreset">
+                    <FluentOption TValue="GuidNamespacePreset" Value="GuidNamespacePreset.Dns">DNS</FluentOption>
+                    <FluentOption TValue="GuidNamespacePreset" Value="GuidNamespacePreset.Url">URL</FluentOption>
+                    <FluentOption TValue="GuidNamespacePreset" Value="GuidNamespacePreset.Oid">OID</FluentOption>
+                    <FluentOption TValue="GuidNamespacePreset" Value="GuidNamespacePreset.X500">X.500</FluentOption>
+                    <FluentOption TValue="GuidNamespacePreset" Value="GuidNamespacePreset.Custom">Custom UUID</FluentOption>
+                </FluentSelect>
+            </div>
+            @if (_namespacePreset == GuidNamespacePreset.Custom)
+            {
+                <div class="form-field">
+                    <label for="guid-custom-namespace">Custom namespace UUID</label>
+                    <FluentTextInput Id="guid-custom-namespace" Placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" @bind-Value="_customNamespace" />
+                </div>
+            }
+        }
+    </div>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="GenerateAsync">Generate UUID</FluentButton>
+    <ToolError Message="@_error" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public EventCallback<GuidGenerationOptions> OnGenerate { get; set; }
+
+    private GuidVersion _version = GuidVersion.Version4;
+    private GuidNamespacePreset _namespacePreset = GuidNamespacePreset.Dns;
+    private string _name = string.Empty;
+    private string _customNamespace = string.Empty;
+    private string _error = string.Empty;
+
+    private async Task GenerateAsync()
+    {
+        _error = string.Empty;
+        try
+        {
+            Guid? customNamespace = null;
+            if (_version is GuidVersion.Version3 or GuidVersion.Version5 && _namespacePreset == GuidNamespacePreset.Custom)
+            {
+                if (!Guid.TryParse(_customNamespace, out var parsedNamespace))
+                {
+                    throw new FormatException("Enter a valid UUID for the custom namespace.");
+                }
+
+                customNamespace = parsedNamespace;
+            }
+
+            GuidName? name = _version is GuidVersion.Version3 or GuidVersion.Version5 ? GuidName.Parse(_name) : null;
+            await OnGenerate.InvokeAsync(new GuidGenerationOptions(_version, _namespacePreset, customNamespace, name));
+        }
+        catch (ArgumentException exception)
+        {
+            _error = exception.Message;
+        }
+        catch (FormatException exception)
+        {
+            _error = exception.Message;
+        }
+    }
+}

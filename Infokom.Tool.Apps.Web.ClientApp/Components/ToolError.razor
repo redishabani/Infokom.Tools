@@ -1,0 +1,11 @@
+@if (!string.IsNullOrWhiteSpace(Message))
+{
+    <div class="tool-error" role="alert">
+        <FluentIcon Value="@(new Icons.Regular.Size20.Warning())" />
+        <span>@Message</span>
+    </div>
+}
+
+@code {
+    [Parameter] public string Message { get; set; } = string.Empty;
+}

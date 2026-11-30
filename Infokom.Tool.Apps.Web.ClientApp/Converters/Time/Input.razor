@@ -1,0 +1,56 @@
+<div class="tool-form">
+    <div class="form-grid form-grid-two">
+        <div class="form-field">
+            <label for="date-input-format">Input format</label>
+            <FluentSelect TOption="DateTimeInputFormat" TValue="DateTimeInputFormat" Id="date-input-format" @bind-Value="_inputFormat">
+                <FluentOption TValue="DateTimeInputFormat" Value="DateTimeInputFormat.Iso8601">ISO 8601 date/time</FluentOption>
+                <FluentOption TValue="DateTimeInputFormat" Value="DateTimeInputFormat.UnixSeconds">Unix timestamp · seconds</FluentOption>
+            </FluentSelect>
+        </div>
+        <div class="form-field">
+            <label for="date-value">Date/time or timestamp</label>
+            <FluentTextInput Id="date-value" Placeholder="2025-01-01T12:00:00Z" @bind-Value="_value" />
+        </div>
+    </div>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="ConvertAsync">Convert date and time</FluentButton>
+    <ToolError Message="@_error" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public EventCallback<DateTimeOffset> OnConvert { get; set; }
+
+    private DateTimeInputFormat _inputFormat = DateTimeInputFormat.Iso8601;
+    private string _value = "2025-01-01T12:00:00Z";
+    private string _error = string.Empty;
+
+    private async Task ConvertAsync()
+    {
+        _error = string.Empty;
+        DateTimeOffset instant;
+        if (_inputFormat == DateTimeInputFormat.UnixSeconds)
+        {
+            if (!long.TryParse(_value, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var seconds))
+            {
+                _error = "Enter an integer Unix timestamp in seconds.";
+                return;
+            }
+
+            try
+            {
+                instant = DateTimeOffset.FromUnixTimeSeconds(seconds);
+            }
+            catch (ArgumentOutOfRangeException exception)
+            {
+                _error = exception.Message;
+                return;
+            }
+        }
+        else if (!DateTimeOffset.TryParse(_value, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out instant))
+        {
+            _error = "Enter a valid ISO 8601 date/time, for example 2025-01-01T12:00:00Z.";
+            return;
+        }
+
+        await OnConvert.InvokeAsync(instant);
+    }
+}

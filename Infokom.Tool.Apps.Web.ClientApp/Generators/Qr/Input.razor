@@ -1,0 +1,85 @@
+<div class="tool-form">
+    <div class="form-field">
+        <label for="qr-content">Text or URL</label>
+        <FluentTextArea Id="qr-content" Rows="3" Placeholder="https://example.com" @bind-Value="_text" />
+    </div>
+    <div class="form-grid form-grid-two">
+        <div class="form-field">
+            <label for="qr-error-correction">Error correction</label>
+            <FluentSelect TOption="QrErrorCorrectionLevel" TValue="QrErrorCorrectionLevel" Id="qr-error-correction" @bind-Value="_errorCorrection">
+                <FluentOption TValue="QrErrorCorrectionLevel" Value="QrErrorCorrectionLevel.Low">Low · 7% recovery</FluentOption>
+                <FluentOption TValue="QrErrorCorrectionLevel" Value="QrErrorCorrectionLevel.Medium">Medium · 15% recovery</FluentOption>
+                <FluentOption TValue="QrErrorCorrectionLevel" Value="QrErrorCorrectionLevel.Quartile">Quartile · 25% recovery</FluentOption>
+                <FluentOption TValue="QrErrorCorrectionLevel" Value="QrErrorCorrectionLevel.High">High · 30% recovery</FluentOption>
+            </FluentSelect>
+        </div>
+        <div class="form-field">
+            <label for="qr-format">Image format</label>
+            <FluentSelect TOption="QrCodeFormat" TValue="QrCodeFormat" Id="qr-format" @bind-Value="_format">
+                <FluentOption TValue="QrCodeFormat" Value="QrCodeFormat.Png">PNG</FluentOption>
+                <FluentOption TValue="QrCodeFormat" Value="QrCodeFormat.Svg">SVG</FluentOption>
+            </FluentSelect>
+        </div>
+        <div class="form-field">
+            <label for="qr-size">Pixels per module</label>
+            <FluentTextInput Id="qr-size" InputMode="TextInputMode.Numeric" @bind-Value="_pixelsPerModule" />
+            <span class="field-hint">Choose a value from 1 to 40.</span>
+        </div>
+        <div class="form-field">
+            <label for="qr-foreground">Foreground color</label>
+            <FluentTextInput Id="qr-foreground" Placeholder="#000000" @bind-Value="_foreground" />
+        </div>
+        <div class="form-field">
+            <label for="qr-background">Background color</label>
+            <FluentTextInput Id="qr-background" Placeholder="#FFFFFF" @bind-Value="_background" />
+        </div>
+    </div>
+    <FluentCheckbox @bind-Value="_drawQuietZones">Include the quiet zone around the QR code</FluentCheckbox>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="GenerateAsync">Generate QR code</FluentButton>
+    <ToolError Message="@_error" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public EventCallback<QrCodeOptions> OnGenerate { get; set; }
+
+    private string _text = string.Empty;
+    private string _pixelsPerModule = "6";
+    private string _foreground = "#000000";
+    private string _background = "#FFFFFF";
+    private QrErrorCorrectionLevel _errorCorrection = QrErrorCorrectionLevel.Quartile;
+    private QrCodeFormat _format = QrCodeFormat.Png;
+    private bool _drawQuietZones = true;
+    private string _error = string.Empty;
+
+    private async Task GenerateAsync()
+    {
+        _error = string.Empty;
+        if (!int.TryParse(_pixelsPerModule, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var size))
+        {
+            _error = "Pixels per module must be a whole number between 1 and 40.";
+            return;
+        }
+
+        try
+        {
+            await OnGenerate.InvokeAsync(new QrCodeOptions
+            {
+                Text = _text,
+                PixelsPerModule = size,
+                ErrorCorrection = _errorCorrection,
+                Format = _format,
+                Foreground = HexColor.Parse(_foreground),
+                Background = HexColor.Parse(_background),
+                DrawQuietZones = _drawQuietZones
+            });
+        }
+        catch (ArgumentException exception)
+        {
+            _error = exception.Message;
+        }
+        catch (FormatException exception)
+        {
+            _error = exception.Message;
+        }
+    }
+}

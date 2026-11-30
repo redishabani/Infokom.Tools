@@ -1,0 +1,58 @@
+<div class="tool-form">
+    <div class="form-grid form-grid-three">
+        <div class="form-field">
+            <label for="temperature-value">Temperature</label>
+            <FluentTextInput Id="temperature-value" InputMode="TextInputMode.Decimal" @bind-Value="_value" />
+        </div>
+        <div class="form-field">
+            <label for="temperature-source">From</label>
+            <FluentSelect TOption="TemperatureUnit" TValue="TemperatureUnit" Id="temperature-source" @bind-Value="_sourceUnit">
+                <FluentOption TValue="TemperatureUnit" Value="TemperatureUnit.Celsius">Celsius · °C</FluentOption>
+                <FluentOption TValue="TemperatureUnit" Value="TemperatureUnit.Fahrenheit">Fahrenheit · °F</FluentOption>
+                <FluentOption TValue="TemperatureUnit" Value="TemperatureUnit.Kelvin">Kelvin · K</FluentOption>
+            </FluentSelect>
+        </div>
+        <div class="form-field">
+            <label for="temperature-target">To</label>
+            <FluentSelect TOption="TemperatureUnit" TValue="TemperatureUnit" Id="temperature-target" @bind-Value="_targetUnit">
+                <FluentOption TValue="TemperatureUnit" Value="TemperatureUnit.Celsius">Celsius · °C</FluentOption>
+                <FluentOption TValue="TemperatureUnit" Value="TemperatureUnit.Fahrenheit">Fahrenheit · °F</FluentOption>
+                <FluentOption TValue="TemperatureUnit" Value="TemperatureUnit.Kelvin">Kelvin · K</FluentOption>
+            </FluentSelect>
+        </div>
+    </div>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="ConvertAsync">Convert temperature</FluentButton>
+    <ToolError Message="@_error" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public EventCallback<TemperatureConversionRequest> OnConvert { get; set; }
+
+    private string _value = "20";
+    private TemperatureUnit _sourceUnit = TemperatureUnit.Celsius;
+    private TemperatureUnit _targetUnit = TemperatureUnit.Fahrenheit;
+    private string _error = string.Empty;
+
+    private async Task ConvertAsync()
+    {
+        _error = string.Empty;
+        if (!decimal.TryParse(_value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var value))
+        {
+            _error = "Enter a valid temperature using a period as the decimal separator.";
+            return;
+        }
+
+        try
+        {
+            await OnConvert.InvokeAsync(new TemperatureConversionRequest(new Temperature(value, _sourceUnit), _targetUnit));
+        }
+        catch (ArgumentException exception)
+        {
+            _error = exception.Message;
+        }
+        catch (OverflowException exception)
+        {
+            _error = exception.Message;
+        }
+    }
+}

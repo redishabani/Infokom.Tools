@@ -1,0 +1,10 @@
+<dl class="result-list">
+    <dt>@Value.Base</dt>
+    <dd><code class="result-code">@Value.ToString()</code></dd>
+    <dt>Decimal value</dt>
+    <dd><code>@Value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)</code></dd>
+</dl>
+
+@code {
+    [Parameter, EditorRequired] public NumberBaseValue Value { get; set; } = default!;
+}

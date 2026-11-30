@@ -1,0 +1,37 @@
+﻿@inherits LayoutComponentBase
+
+<FluentLayout>
+    <FluentLayoutItem Area="LayoutArea.Header" Class="app-header">
+        <FluentLayoutHamburger />
+        <div class="brand-lockup" aria-label="Infokom Tools">
+            <span class="brand-mark" aria-hidden="true">I</span>
+            <div class="brand-copy">
+                <FluentText Weight="TextWeight.Bold" Size="TextSize.Size500">Infokom Tools</FluentText>
+                <span>Precise, practical utilities</span>
+            </div>
+        </div>
+    </FluentLayoutItem>
+    <FluentLayoutItem Area="LayoutArea.Navigation" Class="app-navigation">
+        <NavMenu />
+    </FluentLayoutItem>
+    <FluentLayoutItem Area="LayoutArea.Content" Class="main">
+        <ErrorBoundary>
+            <ChildContent>
+                <div class="content">
+                    @Body
+                </div>
+            </ChildContent>
+            <ErrorContent Context="ex">
+                <div class="blazor-error-boundary">@ex.Message</div>
+            </ErrorContent>
+        </ErrorBoundary>
+    </FluentLayoutItem>
+
+    <FluentLayoutItem Area="LayoutArea.Footer" Class="app-footer">
+        <span>Built for everyday developer workflows.</span>
+        <FluentSpacer />
+        <FluentLink Href="https://www.fluentui-blazor.net" Target="LinkTarget.Blank" IconEnd="@(new Icons.Regular.Size16.ArrowExit())">
+            Fluent UI Blazor
+        </FluentLink>
+    </FluentLayoutItem>
+</FluentLayout>

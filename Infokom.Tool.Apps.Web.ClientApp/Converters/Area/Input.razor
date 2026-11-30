@@ -1,0 +1,6 @@
+<MeasurementInput TUnit="AreaUnit" Units="@Converter.Units" OnConvert="OnConvert" />
+
+@code {
+    [Inject] private Infokom.Tools.Application.Converters.IUnitConverter<AreaUnit> Converter { get; set; } = default!;
+    [Parameter, EditorRequired] public EventCallback<Infokom.Tools.Domain.Records.UnitConversionRequest<AreaUnit>> OnConvert { get; set; }
+}

@@ -1,0 +1,29 @@
+@page "/converters/mass"
+@using Infokom.Tools.Application.Converters
+@using Infokom.Tools.Domain.Atomics
+@using Infokom.Tools.Domain.Records
+@inject IUnitConverter<MassUnit> Converter
+
+<PageTitle>Mass converter</PageTitle>
+<ToolPage Category="Unit converter" Title="Mass converter" Description="Convert SI mass units to customary weights with documented definitions.">
+    <Input OnConvert="ConvertAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Mass conversion">
+            <MeasurementOutput TUnit="MassUnit" Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private UnitConversionResult<MassUnit> _result = default!;
+
+    private Task ConvertAsync(UnitConversionRequest<MassUnit> request)
+    {
+        _hasResult = false;
+        _result = Converter.Convert(request);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

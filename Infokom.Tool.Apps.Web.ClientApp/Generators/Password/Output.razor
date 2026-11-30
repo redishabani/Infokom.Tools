@@ -1,0 +1,8 @@
+<div class="generated-value">
+    <code class="result-code password-value">@Result.Value</code>
+    <span class="field-hint">Generated locally using a cryptographically secure random number generator.</span>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Infokom.Tools.Domain.Records.GeneratedPassword Result { get; set; } = default!;
+}

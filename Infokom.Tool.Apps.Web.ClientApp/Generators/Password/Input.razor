@@ -1,0 +1,54 @@
+<div class="tool-form">
+    <div class="form-field">
+        <label for="password-length">Password length</label>
+        <FluentTextInput Id="password-length" InputMode="TextInputMode.Numeric" @bind-Value="_length" />
+        <span class="field-hint">Between 8 and 128 characters.</span>
+    </div>
+    <fieldset class="option-set">
+        <legend>Include character sets</legend>
+        <FluentCheckbox @bind-Value="_lowercase">Lowercase letters</FluentCheckbox>
+        <FluentCheckbox @bind-Value="_uppercase">Uppercase letters</FluentCheckbox>
+        <FluentCheckbox @bind-Value="_digits">Numbers</FluentCheckbox>
+        <FluentCheckbox @bind-Value="_symbols">Symbols</FluentCheckbox>
+    </fieldset>
+    <FluentCheckbox @bind-Value="_excludeAmbiguous">Exclude similar-looking characters (O, 0, I, l)</FluentCheckbox>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="GenerateAsync">Generate password</FluentButton>
+    <ToolError Message="@_error" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public EventCallback<PasswordOptions> OnGenerate { get; set; }
+
+    private string _length = "24";
+    private bool _lowercase = true;
+    private bool _uppercase = true;
+    private bool _digits = true;
+    private bool _symbols = true;
+    private bool _excludeAmbiguous = true;
+    private string _error = string.Empty;
+
+    private async Task GenerateAsync()
+    {
+        _error = string.Empty;
+        if (!int.TryParse(_length, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var length))
+        {
+            _error = "Enter a whole-number password length.";
+            return;
+        }
+
+        var characterSets = PasswordCharacterSet.None;
+        if (_lowercase) characterSets |= PasswordCharacterSet.Lowercase;
+        if (_uppercase) characterSets |= PasswordCharacterSet.Uppercase;
+        if (_digits) characterSets |= PasswordCharacterSet.Digits;
+        if (_symbols) characterSets |= PasswordCharacterSet.Symbols;
+
+        try
+        {
+            await OnGenerate.InvokeAsync(new PasswordOptions(length, characterSets, _excludeAmbiguous));
+        }
+        catch (ArgumentException exception)
+        {
+            _error = exception.Message;
+        }
+    }
+}

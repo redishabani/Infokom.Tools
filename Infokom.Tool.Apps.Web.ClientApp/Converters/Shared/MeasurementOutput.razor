@@ -1,0 +1,23 @@
+@typeparam TUnit where TUnit : struct, Enum
+
+<div class="conversion-summary">
+    <div class="conversion-value">
+        <span class="field-hint">@Result.SourceDefinition.Name</span>
+        <strong>@Format(Result.Source.Value) <span>@Result.SourceDefinition.Symbol</span></strong>
+    </div>
+    <FluentIcon Value="@(new Icons.Regular.Size20.ArrowRight())" />
+    <div class="conversion-value conversion-value-primary">
+        <span class="field-hint">@Result.TargetDefinition.Name</span>
+        <strong>@Format(Result.Converted.Value) <span>@Result.TargetDefinition.Symbol</span></strong>
+    </div>
+</div>
+<div class="unit-details">
+    <p>@Result.SourceDefinition.Description</p>
+    <p><strong>Unit definition:</strong> @Result.TargetDefinition.Description</p>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Infokom.Tools.Domain.Records.UnitConversionResult<TUnit> Result { get; set; } = default!;
+
+    private static string Format(decimal value) => value.ToString("0.############################", System.Globalization.CultureInfo.InvariantCulture);
+}

@@ -1,0 +1,29 @@
+@page "/converters/area"
+@using Infokom.Tools.Application.Converters
+@using Infokom.Tools.Domain.Atomics
+@using Infokom.Tools.Domain.Records
+@inject IUnitConverter<AreaUnit> Converter
+
+<PageTitle>Area converter</PageTitle>
+<ToolPage Category="Unit converter" Title="Area converter" Description="Compare land and surface areas with their named units and documented definitions.">
+    <Input OnConvert="ConvertAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Area conversion">
+            <MeasurementOutput TUnit="AreaUnit" Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private UnitConversionResult<AreaUnit> _result = default!;
+
+    private Task ConvertAsync(UnitConversionRequest<AreaUnit> request)
+    {
+        _hasResult = false;
+        _result = Converter.Convert(request);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

@@ -1,0 +1,29 @@
+<div class="tool-form">
+    <div class="form-field">
+        <label for="hex-color">Hexadecimal color</label>
+        <FluentTextInput Id="hex-color" Placeholder="#6750A4" @bind-Value="_value" />
+        <span class="field-hint">Accepts 3- or 6-digit RGB hex notation.</span>
+    </div>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="ConvertAsync">Convert color</FluentButton>
+    <ToolError Message="@_error" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public EventCallback<HexColor> OnConvert { get; set; }
+
+    private string _value = "#6750A4";
+    private string _error = string.Empty;
+
+    private async Task ConvertAsync()
+    {
+        _error = string.Empty;
+        try
+        {
+            await OnConvert.InvokeAsync(HexColor.Parse(_value));
+        }
+        catch (FormatException exception)
+        {
+            _error = exception.Message;
+        }
+    }
+}

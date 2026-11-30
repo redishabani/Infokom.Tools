@@ -1,0 +1,56 @@
+﻿@page "/"
+
+<PageTitle>Infokom Tools · Home</PageTitle>
+
+<main class="home-page">
+    <section class="home-hero">
+        <div class="hero-copy">
+            <span class="eyebrow">A small toolkit for precise work</span>
+            <h1>Useful tools.<br /><span>Clear results.</span></h1>
+            <p>Convert with explicit units and sensible definitions. Generate with options that make the output yours.</p>
+            <div class="hero-actions">
+                <NavLink class="primary-link" href="generators/qr">Explore generators <span aria-hidden="true">→</span></NavLink>
+                <NavLink class="secondary-link" href="converters/length">Explore converters</NavLink>
+            </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-token token-main">ƒ(x)</div>
+            <div class="hero-token token-top">cm ⇄ in</div>
+            <div class="hero-token token-bottom">UUID · QR</div>
+        </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="generator-heading">
+        <div class="section-heading">
+            <div><span class="eyebrow">Create</span><h2 id="generator-heading">Generators</h2></div>
+            <span class="section-note">Four focused ways to create an asset</span>
+        </div>
+        <div class="tool-card-grid">
+            <a class="tool-card-link" href="generators/qr"><FluentCard Class="home-tool-card"><span class="tool-card-icon qr-icon">▦</span><h3>QR code</h3><p>Choose correction level, format, scale, and colors.</p><span class="card-cta">Configure and create <span aria-hidden="true">↗</span></span></FluentCard></a>
+            <a class="tool-card-link" href="generators/guid"><FluentCard Class="home-tool-card"><span class="tool-card-icon guid-icon">{ }</span><h3>UUID</h3><p>Generate versions 1, 3, 4, 5, and 7.</p><span class="card-cta">Choose a version <span aria-hidden="true">↗</span></span></FluentCard></a>
+            <a class="tool-card-link" href="generators/password"><FluentCard Class="home-tool-card"><span class="tool-card-icon password-icon">•••</span><h3>Password</h3><p>Set length and precisely select character sets.</p><span class="card-cta">Build a password <span aria-hidden="true">↗</span></span></FluentCard></a>
+            <a class="tool-card-link" href="generators/mac"><FluentCard Class="home-tool-card"><span class="tool-card-icon mac-icon">⌘</span><h3>MAC address</h3><p>Pick address type, administration, and display format.</p><span class="card-cta">Set address options <span aria-hidden="true">↗</span></span></FluentCard></a>
+        </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="converter-heading">
+        <div class="section-heading">
+            <div><span class="eyebrow">Understand</span><h2 id="converter-heading">Converters</h2></div>
+            <span class="section-note">Typed inputs and domain-defined units</span>
+        </div>
+        <div class="converter-link-grid">
+            <NavLink href="converters/intbase"><span>01</span>Number base</NavLink>
+            <NavLink href="converters/color"><span>02</span>Color</NavLink>
+            <NavLink href="converters/temperature"><span>03</span>Temperature</NavLink>
+            <NavLink href="converters/time"><span>04</span>Date and time</NavLink>
+            <NavLink href="converters/length"><span>05</span>Length</NavLink>
+            <NavLink href="converters/area"><span>06</span>Area</NavLink>
+            <NavLink href="converters/volume"><span>07</span>Volume</NavLink>
+            <NavLink href="converters/speed"><span>08</span>Speed</NavLink>
+            <NavLink href="converters/mass"><span>09</span>Mass</NavLink>
+        </div>
+    </section>
+    <p class="home-footnote"><span class="footnote-mark">✓</span> Unit conversions use named definitions and explicit conversion factors—not magic strings.</p>
+</main>

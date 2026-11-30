@@ -1,0 +1,28 @@
+@page "/converters/temperature"
+@using Infokom.Tools.Application.Converters
+@using Infokom.Tools.Domain.Records
+@inject ITemperatureConverter Converter
+
+<PageTitle>Temperature converter</PageTitle>
+<ToolPage Category="Converter" Title="Temperature converter" Description="Convert temperatures between Celsius, Fahrenheit, and Kelvin. Absolute zero is enforced.">
+    <Input OnConvert="ConvertAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Converted temperature">
+            <Output Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private Temperature _result = default!;
+
+    private Task ConvertAsync(TemperatureConversionRequest request)
+    {
+        _hasResult = false;
+        _result = Converter.Convert(request.Source, request.TargetUnit);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

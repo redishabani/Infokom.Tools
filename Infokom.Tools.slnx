@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="Infokom.Tool.Apps.Web.WasmApp/Infokom.Tool.Apps.Web.WasmApp.csproj" />
+  <Project Path="Infokom.SVG.NET.Benchmarks/Infokom.SVG.NET.Benchmarks.csproj" Id="c1d13f19-a8de-46dd-ae81-151bf5b41f86" />
+  <Project Path="Infokom.SVG.NET/Infokom.SVG.NET.csproj" Id="d825b496-c280-4383-b52b-650ff3ccea9a" />
+  <Project Path="Infokom.Tool.Apps.Web.ClientApp/Infokom.Tool.Apps.Web.ClientApp.csproj" />
+  <Project Path="Infokom.Tools.Application/Infokom.Tools.Application.csproj" Id="41235bdf-9c85-4a38-89f4-aedc4c8f9f51" />
+  <Project Path="Infokom.Tools.Domain/Infokom.Tools.Domain.csproj" Id="f532d333-c5c3-4b5a-900b-5d7ad0751423" />
+  <Project Path="Infokom.Tools.Infrastructure/Infokom.Tools.Infrastructure.csproj" Id="7230e42e-0a9b-444e-b7ca-2ff72a0ea52a" />
 </Solution>

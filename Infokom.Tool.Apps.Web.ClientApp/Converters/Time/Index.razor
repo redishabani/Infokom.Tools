@@ -1,0 +1,28 @@
+@page "/converters/time"
+@using Infokom.Tools.Application.Converters
+@using Infokom.Tools.Domain.Records
+@inject IDateTimeConverter Converter
+
+<PageTitle>Date and time converter</PageTitle>
+<ToolPage Category="Converter" Title="Date and time converter" Description="Parse ISO 8601 instants or Unix seconds, then inspect UTC, local, and Unix representations.">
+    <Input OnConvert="ConvertAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Date and time representations">
+            <Output Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private DateTimeConversionResult _result = default!;
+
+    private Task ConvertAsync(DateTimeOffset value)
+    {
+        _hasResult = false;
+        _result = Converter.Convert(value);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

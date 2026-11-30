@@ -1,0 +1,50 @@
+<div class="tool-form">
+    <div class="form-field">
+        <label for="number-digits">Integer</label>
+        <FluentTextInput Id="number-digits" Placeholder="255" @bind-Value="_digits" />
+    </div>
+    <div class="form-grid form-grid-two">
+        <div class="form-field">
+            <label for="number-source-base">Input base</label>
+            <FluentSelect TOption="NumberBase" TValue="NumberBase" Id="number-source-base" @bind-Value="_sourceBase">
+                <FluentOption TValue="NumberBase" Value="NumberBase.Binary">Binary · base 2</FluentOption>
+                <FluentOption TValue="NumberBase" Value="NumberBase.Octal">Octal · base 8</FluentOption>
+                <FluentOption TValue="NumberBase" Value="NumberBase.Decimal">Decimal · base 10</FluentOption>
+                <FluentOption TValue="NumberBase" Value="NumberBase.Hexadecimal">Hexadecimal · base 16</FluentOption>
+            </FluentSelect>
+        </div>
+        <div class="form-field">
+            <label for="number-target-base">Output base</label>
+            <FluentSelect TOption="NumberBase" TValue="NumberBase" Id="number-target-base" @bind-Value="_targetBase">
+                <FluentOption TValue="NumberBase" Value="NumberBase.Binary">Binary · base 2</FluentOption>
+                <FluentOption TValue="NumberBase" Value="NumberBase.Octal">Octal · base 8</FluentOption>
+                <FluentOption TValue="NumberBase" Value="NumberBase.Decimal">Decimal · base 10</FluentOption>
+                <FluentOption TValue="NumberBase" Value="NumberBase.Hexadecimal">Hexadecimal · base 16</FluentOption>
+            </FluentSelect>
+        </div>
+    </div>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="ConvertAsync">Convert number</FluentButton>
+    <ToolError Message="@_error" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public EventCallback<NumberBaseConversionRequest> OnConvert { get; set; }
+
+    private string _digits = "255";
+    private NumberBase _sourceBase = NumberBase.Decimal;
+    private NumberBase _targetBase = NumberBase.Hexadecimal;
+    private string _error = string.Empty;
+
+    private async Task ConvertAsync()
+    {
+        _error = string.Empty;
+        try
+        {
+            await OnConvert.InvokeAsync(new NumberBaseConversionRequest(NumberBaseValue.Parse(_digits, _sourceBase), _targetBase));
+        }
+        catch (FormatException exception)
+        {
+            _error = exception.Message;
+        }
+    }
+}

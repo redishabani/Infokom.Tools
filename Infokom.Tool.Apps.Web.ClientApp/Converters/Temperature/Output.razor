@@ -1,0 +1,19 @@
+<div class="conversion-summary">
+    <div class="conversion-value">
+        <span class="field-hint">Converted temperature</span>
+        <strong>@Format(Result.Value) <span>@Symbol(Result.Unit)</span></strong>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Infokom.Tools.Domain.Atomics.Temperature Result { get; set; } = default;
+
+    private static string Format(decimal value) => value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    private static string Symbol(Infokom.Tools.Domain.Atomics.TemperatureUnit unit) => unit switch
+    {
+        Infokom.Tools.Domain.Atomics.TemperatureUnit.Celsius => "°C",
+        Infokom.Tools.Domain.Atomics.TemperatureUnit.Fahrenheit => "°F",
+        Infokom.Tools.Domain.Atomics.TemperatureUnit.Kelvin => "K",
+        _ => throw new ArgumentOutOfRangeException(nameof(unit))
+    };
+}

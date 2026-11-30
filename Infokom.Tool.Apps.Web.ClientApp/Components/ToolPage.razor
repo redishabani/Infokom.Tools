@@ -1,0 +1,17 @@
+<main class="tool-page">
+    <header class="tool-heading">
+        <FluentBadge Appearance="BadgeAppearance.Filled">@Category</FluentBadge>
+        <h1>@Title</h1>
+        <p>@Description</p>
+    </header>
+    <FluentCard Class="tool-panel">
+        @ChildContent
+    </FluentCard>
+</main>
+
+@code {
+    [Parameter, EditorRequired] public string Category { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Description { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+}

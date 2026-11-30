@@ -1,0 +1,6 @@
+<MeasurementInput TUnit="SpeedUnit" Units="@Converter.Units" OnConvert="OnConvert" />
+
+@code {
+    [Inject] private Infokom.Tools.Application.Converters.IUnitConverter<SpeedUnit> Converter { get; set; } = default!;
+    [Parameter, EditorRequired] public EventCallback<Infokom.Tools.Domain.Records.UnitConversionRequest<SpeedUnit>> OnConvert { get; set; }
+}

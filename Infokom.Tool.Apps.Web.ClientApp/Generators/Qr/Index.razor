@@ -1,0 +1,28 @@
+@page "/generators/qr"
+@using Infokom.Tools.Application.Generators
+@using Infokom.Tools.Domain.Records
+@inject IQrCodeGenerator Generator
+
+<PageTitle>QR code generator</PageTitle>
+<ToolPage Category="Generator" Title="QR code generator" Description="Create a QR image with control over correction, output format, scale, colors, and quiet zone.">
+    <Input OnGenerate="GenerateAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Your QR code" SupportingText="Choose the generated file format configured above.">
+            <QrCodeResult Asset="_asset" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private GeneratedAsset _asset = default!;
+
+    private Task GenerateAsync(QrCodeOptions options)
+    {
+        _hasResult = false;
+        _asset = Generator.Generate(options);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

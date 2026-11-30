@@ -1,0 +1,28 @@
+@page "/generators/password"
+@using Infokom.Tools.Application.Generators
+@using Infokom.Tools.Domain.Records
+@inject IPasswordGenerator Generator
+
+<PageTitle>Password generator</PageTitle>
+<ToolPage Category="Generator" Title="Password generator" Description="Create a cryptographically random password with configurable length and character sets.">
+    <Input OnGenerate="GenerateAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Generated password" SupportingText="Generated in this application using a cryptographically secure random number generator.">
+            <Output Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private GeneratedPassword _result = default!;
+
+    private Task GenerateAsync(PasswordOptions options)
+    {
+        _hasResult = false;
+        _result = Generator.Generate(options);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

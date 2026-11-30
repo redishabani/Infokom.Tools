@@ -1,0 +1,16 @@
+<div class="generated-value">
+    <code class="result-code">@Result.ToString()</code>
+    <span class="field-hint">@Result.Type, @(Result.LocallyAdministered ? "locally administered" : "universally administered") · @FormatName</span>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Infokom.Tools.Domain.Atomics.MacAddress Result { get; set; }
+
+    private string FormatName => Result.Format switch
+    {
+        MacAddressFormat.ColonSeparated => "colon-separated",
+        MacAddressFormat.HyphenSeparated => "hyphen-separated",
+        MacAddressFormat.CiscoDot => "Cisco dot notation",
+        _ => "unknown format"
+    };
+}

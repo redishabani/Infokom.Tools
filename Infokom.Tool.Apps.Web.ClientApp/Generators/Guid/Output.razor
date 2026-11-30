@@ -1,0 +1,8 @@
+<div class="generated-value">
+    <span class="version-chip">UUID v@((int)Result.Version)</span>
+    <code class="result-code">@Result.Value.ToString("D")</code>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Infokom.Tools.Domain.Records.GuidGenerationResult Result { get; set; } = default!;
+}

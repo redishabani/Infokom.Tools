@@ -1,0 +1,29 @@
+@page "/converters/volume"
+@using Infokom.Tools.Application.Converters
+@using Infokom.Tools.Domain.Atomics
+@using Infokom.Tools.Domain.Records
+@inject IUnitConverter<VolumeUnit> Converter
+
+<PageTitle>Volume converter</PageTitle>
+<ToolPage Category="Unit converter" Title="Volume converter" Description="Convert metric volumes to familiar US customary liquid measures.">
+    <Input OnConvert="ConvertAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Volume conversion">
+            <MeasurementOutput TUnit="VolumeUnit" Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private UnitConversionResult<VolumeUnit> _result = default!;
+
+    private Task ConvertAsync(UnitConversionRequest<VolumeUnit> request)
+    {
+        _hasResult = false;
+        _result = Converter.Convert(request);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

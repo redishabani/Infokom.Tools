@@ -1,0 +1,93 @@
+@typeparam TUnit where TUnit : struct, Enum
+
+<div class="tool-form">
+    <div class="form-field">
+        <label for="measurement-value">Amount</label>
+        <FluentTextInput Id="measurement-value" Placeholder="1" InputMode="TextInputMode.Decimal" @bind-Value="_value" />
+    </div>
+    <div class="unit-picker">
+        <div class="form-field">
+            <label for="source-unit">From</label>
+            <FluentSelect TOption="TUnit" TValue="TUnit" Id="source-unit" @bind-Value="_sourceUnit">
+                @foreach (var unit in Units)
+                {
+                    <FluentOption TValue="TUnit" Value="@unit.Unit" Text="@unit.Name" Description="@unit.Description">@unit.Name (@unit.Symbol)</FluentOption>
+                }
+            </FluentSelect>
+        </div>
+        <FluentButton Appearance="ButtonAppearance.Subtle" Title="Swap units" aria-label="Swap units" OnClick="SwapUnitsAsync">
+            <FluentIcon Value="@(new Icons.Regular.Size20.ArrowSwap())" />
+        </FluentButton>
+        <div class="form-field">
+            <label for="target-unit">To</label>
+            <FluentSelect TOption="TUnit" TValue="TUnit" Id="target-unit" @bind-Value="_targetUnit">
+                @foreach (var unit in Units)
+                {
+                    <FluentOption TValue="TUnit" Value="@unit.Unit" Text="@unit.Name" Description="@unit.Description">@unit.Name (@unit.Symbol)</FluentOption>
+                }
+            </FluentSelect>
+        </div>
+    </div>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="ConvertAsync">
+        <FluentIcon Value="@(new Icons.Regular.Size16.ArrowRight())" /> Convert
+    </FluentButton>
+    <ToolError Message="_error" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<Infokom.Tools.Domain.Records.UnitDefinition<TUnit>> Units { get; set; } = [];
+    [Parameter, EditorRequired] public EventCallback<Infokom.Tools.Domain.Records.UnitConversionRequest<TUnit>> OnConvert { get; set; }
+
+    private string _value = "1";
+    private TUnit _sourceUnit;
+    private TUnit _targetUnit;
+    private string _error = string.Empty;
+
+    protected override void OnParametersSet()
+    {
+        if (Units.Count == 0)
+        {
+            throw new InvalidOperationException("At least one measurement unit must be configured.");
+        }
+
+        if (!Units.Any(unit => EqualityComparer<TUnit>.Default.Equals(unit.Unit, _sourceUnit)))
+        {
+            _sourceUnit = Units[0].Unit;
+        }
+
+        if (!Units.Any(unit => EqualityComparer<TUnit>.Default.Equals(unit.Unit, _targetUnit)))
+        {
+            _targetUnit = Units.Count > 1 ? Units[1].Unit : Units[0].Unit;
+        }
+    }
+
+    private async Task ConvertAsync()
+    {
+        _error = string.Empty;
+        if (!decimal.TryParse(_value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var value))
+        {
+            _error = "Enter a valid number using a period as the decimal separator.";
+            return;
+        }
+
+        try
+        {
+            await OnConvert.InvokeAsync(new Infokom.Tools.Domain.Records.UnitConversionRequest<TUnit>(
+                new Infokom.Tools.Domain.Atomics.Measurement<TUnit>(value, _sourceUnit), _targetUnit));
+        }
+        catch (ArgumentException exception)
+        {
+            _error = exception.Message;
+        }
+        catch (OverflowException exception)
+        {
+            _error = exception.Message;
+        }
+    }
+
+    private async Task SwapUnitsAsync()
+    {
+        (_sourceUnit, _targetUnit) = (_targetUnit, _sourceUnit);
+        await Task.CompletedTask;
+    }
+}

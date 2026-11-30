@@ -1,0 +1,28 @@
+@page "/converters/color"
+@using Infokom.Tools.Application.Converters
+@using Infokom.Tools.Domain.Records
+@inject IColorConverter Converter
+
+<PageTitle>Color converter</PageTitle>
+<ToolPage Category="Converter" Title="Color converter" Description="Explore a color in HEX, RGB, and HSL notation with a live preview.">
+    <Input OnConvert="ConvertAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Color values" SupportingText="The three representations refer to the same RGB color.">
+            <Output Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private ColorConversionResult _result = default!;
+
+    private Task ConvertAsync(HexColor color)
+    {
+        _hasResult = false;
+        _result = Converter.Convert(color);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

@@ -1,0 +1,28 @@
+@page "/generators/guid"
+@using Infokom.Tools.Application.Generators
+@using Infokom.Tools.Domain.Records
+@inject IGuidGenerator Generator
+
+<PageTitle>UUID generator</PageTitle>
+<ToolPage Category="Generator" Title="UUID generator" Description="Generate UUID versions 1, 3, 4, 5, and 7. Name-based versions use selectable namespaces.">
+    <Input OnGenerate="GenerateAsync" />
+    @if (_hasResult)
+    {
+        <ToolResult Title="Generated UUID" SupportingText="Version and canonical representation are shown below.">
+            <Output Result="_result" />
+        </ToolResult>
+    }
+</ToolPage>
+
+@code {
+    private bool _hasResult;
+    private GuidGenerationResult _result = default!;
+
+    private Task GenerateAsync(GuidGenerationOptions options)
+    {
+        _hasResult = false;
+        _result = Generator.Generate(options);
+        _hasResult = true;
+        return Task.CompletedTask;
+    }
+}

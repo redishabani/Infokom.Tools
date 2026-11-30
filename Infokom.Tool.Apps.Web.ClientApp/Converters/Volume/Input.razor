@@ -1,0 +1,6 @@
+<MeasurementInput TUnit="VolumeUnit" Units="@Converter.Units" OnConvert="OnConvert" />
+
+@code {
+    [Inject] private Infokom.Tools.Application.Converters.IUnitConverter<VolumeUnit> Converter { get; set; } = default!;
+    [Parameter, EditorRequired] public EventCallback<Infokom.Tools.Domain.Records.UnitConversionRequest<VolumeUnit>> OnConvert { get; set; }
+}
